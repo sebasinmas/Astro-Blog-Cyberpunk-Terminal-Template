@@ -176,7 +176,7 @@ export default function cspHardening() {
 					if (/<style\b/i.test(html)) problems.push(`${rel}: <style> inline`);
 					for (const m of html.matchAll(INLINE_SCRIPT_RE)) {
 						const type = /\btype\s*=\s*["']?([^"'\s>]+)/.exec(m[1])?.[1] ?? '';
-						if (!/\bsrc\s*=/.test(m[1]) && m[2].trim() && (!type || type === 'module'))
+						if (!/\bsrc\s*=/.test(m[1]) && m[2].trim() && (!type || type === 'module' || type === 'text/javascript'))
 							problems.push(`${rel}: <script> inline`);
 					}
 					if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(html)) problems.push(`${rel}: handler on*=`);
