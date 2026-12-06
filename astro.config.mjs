@@ -8,6 +8,7 @@ import cspHardening from './integrations/csp-hardening.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+  output: "static",
 	build: {
 		// Sin <style> inline: el CSP del servidor usa style-src 'self' (sin 'unsafe-inline').
 		inlineStylesheets: 'never',
